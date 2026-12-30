@@ -1,0 +1,51 @@
+---
+// Ba chuyến đặt trên cùng một trục giờ, 5 giờ sáng tới 9 giờ tối, nền là màu trời của từng giờ.
+import { giaMoi, gio, lauChu, tien } from "../tinh.mjs";
+import { CHUYEN } from "../tour.mjs";
+
+const [A, B] = [5 * 60, 21 * 60];
+const o = (p) => `${(((p - A) / (B - A)) * 100).toFixed(2)}%`;
+const moc = [6, 9, 12, 15, 18, 21];
+// màu trời theo giờ, lấy từ bảng màu của cảnh sông
+const TROI = [[5, "#1b2742"], [5.6, "#7d6a92"], [6, "#eea99c"], [6.6, "#f8d9a8"], [8, "#a9d8dc"], [12, "#62b4dc"], [15.5, "#9ed3d6"], [17, "#f3c98d"], [17.8, "#ee8a52"], [18.3, "#8a5474"], [19, "#2a2c50"], [20, "#0e2529"], [21, "#0b1a1f"]];
+---
+
+<section class="ba-chuyen" id="ba-chuyen">
+  <div class="vao">
+    <h2>Ba chuyến, chia nhau một ngày</h2>
+    <p>Chuyến Đón nắng và Đom đóm chạy theo mặt trời, nên giờ xuống ghe xê dịch theo mùa. Giờ dưới đây là giờ áng chừng.</p>
+  </div>
+  <div class="truc" aria-hidden="true">{moc.map((h) => <span class={`h${h}`}>{h} giờ</span>)}</div>
+  <svg class="an" width="0" height="0" aria-hidden="true"><defs><linearGradient id="mau-troi" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="960" y2="0">{TROI.map(([h, m]) => <stop offset={(h * 60 - A) / (B - A)} stop-color={m} />)}</linearGradient></defs></svg>
+  <ol class="ds-chuyen">
+    {CHUYEN.map((c) => {
+      const [d, z] = [c.tram[0].tu, c.tram.at(-1).toi];
+      return (
+        <li class={`chuyen c-${c.id}`}>
+          <svg class="dai" viewBox="0 0 960 46" preserveAspectRatio="none" aria-hidden="true">
+            <rect class="dai-nen" x={d - A} y="6" width={z - d} height="34" rx="17" />
+            {c.tram.map((t) => <rect class="dai-tram" x={Math.min(z - A - 14, Math.max(d - A + 4, t.tu - A))} y="17" width={Math.max(10, t.toi - t.tu)} height="12" rx="6" />)}
+          </svg>
+          <div class="chuyen-dau">
+            <h3>{c.ten}</h3>
+            <p class="chuyen-gio">{gio(d)} tới {gio(z)}, {lauChu(z - d)}</p>
+            <p>{c.mot_cau}</p>
+          </div>
+          <dl class="chuyen-gia">
+            <div><dt>Bao nguyên ghe</dt><dd>{tien(c.ghe)}</dd></div>
+            <div><dt>Thêm mỗi người</dt><dd>{tien(c.nguoi)}</dd></div>
+            <div><dt>Đi 6 người, chia ra</dt><dd><b>{tien(giaMoi(c.id, 6))}</b></dd></div>
+          </dl>
+          <div class="chuyen-duoi">
+            <p>Đã gồm: {c.gom.toLowerCase()}.</p>
+            <p class="hang-nut"><a class="nut nho dam" href="#di-thu" data-di={c.id}>Đi thử</a><a class="nut nho vien" href="#dat" data-dat={c.id}>Đặt chuyến này</a></p>
+          </div>
+          <details>
+            <summary>Ghé đâu, mấy giờ</summary>
+            <ol class="ghe-dau">{c.tram.map((t) => <li><b>{gio(t.tu)}</b><div><strong>{t.ten}</strong><p>{t.y}</p></div></li>)}</ol>
+          </details>
+        </li>
+      );
+    })}
+  </ol>
+</section>

@@ -1,0 +1,20 @@
+{
+  "name": "tach-ben-web",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "engines": { "node": ">=22.23.4" },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "kiem": "node kiem/chay.mjs",
+    "ve-hinh": "node kiem/ve-hinh.mjs"
+  },
+  "dependencies": {
+    "astro": "^7.5.3"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.1"
+  }
+}

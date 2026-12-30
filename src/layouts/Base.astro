@@ -1,0 +1,53 @@
+---
+import chu from "../fonts/k2d-400-latin.woff2?url";
+import chuVi from "../fonts/k2d-400-vietnamese.woff2?url";
+import to from "../fonts/rowdies-latin.woff2?url";
+import toVi from "../fonts/rowdies-vietnamese.woff2?url";
+import ChuyenDong from "../components/ChuyenDong.astro";
+import { so } from "../tinh.mjs";
+import { NHA_GHE } from "../tour.mjs";
+import "../styles.css";
+
+interface Props {
+  title: string;
+  description: string;
+}
+const { title, description } = Astro.props;
+---
+
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#12261d" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="vi_VN" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={new URL(Astro.url.pathname, Astro.site)} />
+    <meta property="og:image" content={new URL("/chia-se.jpg", Astro.site)} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script is:inline src="/chuyen-dong.js"></script>
+    {[to, toVi, chu, chuVi].map((href) => <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />)}
+  </head>
+  <body>
+    <aside class="mau" aria-label="Về bản mẫu này">
+      <p>Bản mẫu do <a href="https://nguyenphattai.id.vn/">Nguyễn Phát Tài</a> làm, không chở khách thật.</p>
+      <ChuyenDong />
+    </aside>
+    <slot />
+    <footer class="chan">
+      <div class="chan-canh" aria-hidden="true"></div>
+      <div class="chan-chu">
+        <p class="chan-ten">{NHA_GHE.ten}</p>
+        <p>{NHA_GHE.ben}. Nghe máy từ {NHA_GHE.goi}, số <a href={`tel:${NHA_GHE.sdt}`}>{so(NHA_GHE.sdt)}</a>.</p>
+        <p>Tách Bến là nhà ghe giả định. Giá, giờ, lịch trình, số điện thoại đều là dữ liệu mẫu, chuyến bạn đặt thử không gửi đi đâu. Giờ mặt trời, mặt trăng và ngày âm lịch thì tính thật cho Bến Tre.</p>
+        <p><a class="chan-lam" href="https://nguyenphattai.id.vn/dich-vu/">Làm trang như thế này</a></p>
+      </div>
+    </footer>
+  </body>
+</html>

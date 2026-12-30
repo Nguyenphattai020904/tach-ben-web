@@ -1,0 +1,61 @@
+---
+// Màn đầu: câu chào, chọn chuyến, cảnh sông kéo được và thẻ nói về trạm đang ghé.
+import { giaMoi, gio, so, tien } from "../tinh.mjs";
+import { CHUYEN, NHA_GHE } from "../tour.mjs";
+
+const dau = CHUYEN.find((c) => c.id === "dom-dom");
+const tram = dau.tram[1];
+const thapNhat = Math.min(...CHUYEN.map((c) => giaMoi(c.id, 6)));
+---
+
+<section class="di" id="di-thu">
+  <div class="chao">
+    <h1>Kéo chiếc ghe, đi&nbsp;thử một chuyến sông&nbsp;nước Bến&nbsp;Tre</h1>
+    <div class="chao-phu">
+      <p>Bao nguyên ghe cho nhóm 2 tới 20 người, có người lái, người dẫn, có đồ ăn. Đi 6 người thì từ <b>{tien(thapNhat)}</b> mỗi người.</p>
+      <p class="hang-nut"><a class="nut do" href="#dat">Đặt chuyến</a><a class="nut vien" href={`tel:${NHA_GHE.sdt}`}>Gọi {so(NHA_GHE.sdt)}</a></p>
+    </div>
+  </div>
+
+  <fieldset class="chon-chuyen" data-can-js>
+    <legend class="an">Chọn chuyến để đi thử</legend>
+    {CHUYEN.map((c) => (
+      <label>
+        <input type="radio" name="di-chuyen" value={c.id} checked={c === dau} autocomplete="off" />
+        <span><b>{c.ten}</b><i data-gio-chuyen={c.id}>{gio(c.tram[0].tu)} tới {gio(c.tram.at(-1).toi)}</i></span>
+      </label>
+    ))}
+  </fieldset>
+
+  <div class="san">
+  <div class="khung" data-khung>
+    <picture>
+      <source media="(max-width: 47.99rem)" srcset="/canh/chieu-nho.webp" />
+      <img class="hinh-tinh" src="/canh/chieu.webp" alt="Chiếc ghe mũi đỏ có vẽ mắt trôi trên sông Hàm Luông lúc mặt trời lặn, xa xa là cây cầu và hàng dừa." width="1600" height="640" fetchpriority="high" />
+    </picture>
+    <canvas class="canh" data-canh aria-hidden="true"></canvas>
+    <div class="mai" aria-hidden="true"></div>
+    <p class="dong-ho" data-dong-ho aria-hidden="true">{gio(tram.tu + 20)}</p>
+  </div>
+
+  <div class="lai" data-can-js>
+    <button class="chay" type="button" data-chay aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="i-chay" d="M5 2.5v15l12.5-7.5Z" /><path class="i-dung" d="M4 3h4.5v14H4zM11.5 3H16v14h-4.5z" /></svg><span>Cho ghe chạy</span></button>
+    <div class="duong">
+      <input class="keo" type="range" min={dau.tram[0].tu} max={dau.tram.at(-1).toi} value={tram.tu + 20} step="1" data-keo aria-label="Kéo ghe theo giờ trong chuyến" autocomplete="off" />
+      <ol class="tram" data-tram></ol>
+    </div>
+  </div>
+
+  <div class="the" data-the>
+    <div class="the-chu" aria-live="polite">
+      <p class="the-gio" data-the-gio>{gio(tram.tu)} tới {gio(tram.toi)}</p>
+      <h2 data-the-ten>{tram.ten}</h2>
+      <p data-the-y>{tram.y}</p>
+    </div>
+    <div class="the-troi" data-can-js>
+      <p data-troi-ngay></p>
+      <a href="#ngay-di">Đổi ngày, coi trời hôm đó</a>
+    </div>
+  </div>
+  </div>
+</section>

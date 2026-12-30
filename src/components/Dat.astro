@@ -1,0 +1,57 @@
+---
+// Tính tiền và soạn tin nhắn. Không gửi đi đâu.
+import { so, tien } from "../tinh.mjs";
+import { CHUYEN, NHA_GHE } from "../tour.mjs";
+
+const nhom = [
+  ["lon", "Người lớn", "từ 11 tuổi", 6],
+  ["nua", "Bé 5 tới 10 tuổi", "nửa tiền ăn, vé", 0],
+  ["be", "Bé dưới 5 tuổi", "không tính tiền", 0],
+];
+---
+
+<section class="dat" id="dat">
+  <div class="vao">
+    <h2>Đi mấy người, hết bao nhiêu</h2>
+    <p>Tiền ghe chia đều nên rủ càng đông càng rẻ. Bấm thử, tới đâu tính tới đó.</p>
+  </div>
+  <form class="don" data-don novalidate>
+    <fieldset class="don-chuyen">
+      <legend>Chuyến</legend>
+      {CHUYEN.map((c) => <label><input type="radio" name="chuyen" value={c.id} checked={c.id === "dom-dom"} autocomplete="off" /><span>{c.ten}</span></label>)}
+    </fieldset>
+    <p class="don-ngay">
+      <label for="o-ngay">Ngày đi</label>
+      <input id="o-ngay" name="ngay" type="date" autocomplete="off" aria-describedby="ngay-nhac" />
+      <span id="ngay-nhac" data-ngay-nhac></span>
+    </p>
+    <fieldset class="don-nguoi">
+      <legend>Mấy người</legend>
+      {nhom.map(([id, ten, phu, n]) => (
+        <div class="buoc">
+          <span id={`n-${id}`}><b>{ten}</b> <small>{phu}</small></span>
+          <button type="button" data-bot={id} aria-label={`Bớt một ${ten.toLowerCase()}`}>−</button>
+          <output data-so={id} aria-labelledby={`n-${id}`}>{n}</output>
+          <button type="button" data-them={id} aria-label={`Thêm một ${ten.toLowerCase()}`}>+</button>
+        </div>
+      ))}
+      <p class="nhac" data-nguoi-nhac aria-live="polite"></p>
+    </fieldset>
+    <label class="tich"><input type="checkbox" name="xe" autocomplete="off" /><span><b>Đón ở Sài Gòn, chiều đưa về</b> <small data-xe-nhac>xe riêng cho nhóm</small></span></label>
+    <p class="hai-o">
+      <label>Tên bạn <input name="ten" type="text" maxlength="40" autocomplete="off" /></label>
+      <label>Dặn thêm <input name="ghi" type="text" maxlength="120" placeholder="Có người ăn chay, có em bé…" autocomplete="off" /></label>
+    </p>
+  </form>
+  <div class="tien">
+    <table data-dong><caption class="an">Tiền tạm tính</caption><tbody></tbody><tfoot><tr><th scope="row">Cả nhóm</th><td data-tong></td></tr></tfoot></table>
+    <p class="moi"><b data-moi>{tien(403000)}</b> mỗi người</p>
+    <p class="ru" data-ru></p>
+    <div class="tin" aria-label="Tin nhắn sẽ gửi" role="group">
+      <p class="tin-dau">Tin nhắn gửi nhà ghe</p>
+      <div data-tin><p>Chọn chuyến, ngày và số người, tin nhắn hiện ở đây.</p></div>
+    </div>
+    <p class="hang-nut"><button class="nut do" type="button" data-gui>Gửi qua Zalo</button><button class="nut vien" type="button" data-chep>Chép link gửi cả nhà</button><a class="nut vien" href={`tel:${NHA_GHE.sdt}`}>Gọi {so(NHA_GHE.sdt)}</a></p>
+    <p class="ket" data-ket role="status"></p>
+  </div>
+</section>

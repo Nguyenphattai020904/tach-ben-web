@@ -1,0 +1,9 @@
+---
+// Ba mức chuyển động cho người xem chọn. public/chuyen-dong.js nhớ và áp dụng lựa chọn.
+const levels = [["full", "Nhiều"], ["some", "Vừa"], ["off", "Tắt"]];
+---
+
+<fieldset class="motion" data-pick-motion data-wait>
+  <legend>Chuyển động</legend>
+  {levels.map(([value, name]) => <label><input type="radio" name="motion" value={value} autocomplete="off" /><span>{name}</span></label>)}
+</fieldset>

@@ -1,0 +1,32 @@
+---
+import BaChuyen from "../components/BaChuyen.astro";
+import ChiecGhe from "../components/ChiecGhe.astro";
+import Dat from "../components/Dat.astro";
+import DiThu from "../components/DiThu.astro";
+import MatGhe from "../components/MatGhe.astro";
+import NgayDi from "../components/NgayDi.astro";
+import Base from "../layouts/Base.astro";
+import { so } from "../tinh.mjs";
+import { NHA_GHE } from "../tour.mjs";
+---
+
+<Base title="Tách Bến, đi ghe coi đom đóm, chèo xuồng rạch dừa Bến Tre" description="Kéo chiếc ghe đi thử một chuyến, coi trăng từng đêm để chọn ngày có đom đóm, thấy giá liền theo số người.">
+  <header class="dau">
+    <a class="ten" href="/"><MatGhe />Tách Bến</a>
+    <nav aria-label="Trong trang"><a href="#ba-chuyen">Ba chuyến</a><a href="#ngay-di">Lịch trăng</a><a href="#dat">Giá</a><a href="#dan">Hỏi đáp</a></nav>
+    <a class="dau-goi" href={`tel:${NHA_GHE.sdt}`}>{so(NHA_GHE.sdt)}</a>
+  </header>
+  <main>
+    <DiThu />
+    <BaChuyen />
+    <NgayDi />
+    <Dat />
+    <ChiecGhe />
+  </main>
+  <aside class="thanh-duoi" aria-label="Chuyến đang chọn">
+    <p data-thanh-chu>Bao ghe đi sông Bến Tre</p>
+    <a class="nut nho vien" href={`tel:${NHA_GHE.sdt}`}>Gọi</a>
+    <a class="nut nho do" href="#dat">Đặt chuyến</a>
+  </aside>
+  <script src="../scripts/trang.js"></script>
+</Base>

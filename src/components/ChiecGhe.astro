@@ -1,0 +1,25 @@
+---
+// Chiếc ghe và các lời dặn.
+import { DAN } from "../tour.mjs";
+---
+
+<section class="chiec" id="chiec-ghe">
+  <figure>
+    <img src="/canh/ghe.webp" alt="Chiếc ghe gỗ mũi đỏ vẽ mắt, mái vòm diềm sọc đỏ trắng, sáu khách mặc áo phao cam ngồi hai bên, người lái đứng phía sau." width="1200" height="560" loading="lazy" />
+  </figure>
+  <div class="chiec-chu">
+    <h2>Ghe nhỏ ngồi 10, ghe lớn ngồi 20</h2>
+    <ul>
+      <li><b>Áo phao</b> đủ từng người, có cỡ con nít. Chưa mặc xong thì ghe chưa chạy.</li>
+      <li><b>Mái</b> che suốt ghe, hai bên có bạt cuốn, mưa tạt thì thả xuống.</li>
+      <li><b>Người lái</b> đứng sau, một người dẫn ngồi chung với khách.</li>
+      <li><b>Mắt ghe</b> vẽ ở mũi để nhìn đường, người miền Tây tin vậy. Muốn đứng mũi chụp hình thì chờ ghe đậu.</li>
+    </ul>
+    <p class="cho-giay">Trang thật để ở đây: số giấy phép lữ hành, số đăng kiểm từng ghe, bằng của người lái, hợp đồng bảo hiểm khách đi ghe.</p>
+  </div>
+</section>
+
+<section class="dan" id="dan">
+  <h2>Hỏi trước khi xuống ghe</h2>
+  <dl>{DAN.map((d) => <div><dt>{d.hoi}</dt><dd>{d.dap}</dd></div>)}</dl>
+</section>
