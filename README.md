@@ -1,6 +1,8 @@
 # Tách Bến, tour ghe Bến Tre
 
-![Tách Bến, tour ghe Bến Tre](public/chia-se.jpg)
+**Xem demo: https://tour.nguyenphattai.id.vn**
+
+[![Tách Bến, tour ghe Bến Tre](public/chia-se.jpg)](https://tour.nguyenphattai.id.vn)
 
 Khách kéo chiếc ghe để đi thử một chuyến sông nước, coi đêm nào ít trăng để thấy đom đóm, rồi tính tiền cho cả nhóm.
 
