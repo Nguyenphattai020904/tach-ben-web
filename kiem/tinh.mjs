@@ -12,6 +12,7 @@ const don = (o) => ({ chuyen: "dom-dom", ngay: "2027-01-09", lon: 6, nua: 0, be:
 for (const c of CHUYEN) {
   la(c.tram[0].canh === "ben" && c.tram.at(-1).canh === "ben", `${c.id}: đi từ bến về bến`);
   la(c.tram.every((t, i) => t.toi >= t.tu && (!i || t.tu > c.tram[i - 1].toi)), `${c.id}: giờ không chồng nhau`);
+  la(c.tram.some((t) => t.canh === c.mo), `${c.id}: cảnh mở ra có trong các trạm`, c.mo);
 }
 // Cả năm: đón nắng phải đang ở vàm lúc mặt trời mọc, đom đóm phải đang ở vàm lúc lặn, tới hàng bần thì trời tối hẳn
 let [mo, lan, toi, lamTron] = [0, 0, 0, 0];

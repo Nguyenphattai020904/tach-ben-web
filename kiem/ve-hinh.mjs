@@ -50,10 +50,11 @@ ghi("chieu-nho.webp", await ve({ chuyen: "dom-dom", canh: "vam", w: 780, h: 672 
 ghi("dem.webp", await ve({ chuyen: "dom-dom", canh: "ban", w: 1600, h: 760, cat: [0, 90, 1600, 520] }));
 ghi("ghe.webp", await ve({ chuyen: "don-nang", canh: "hu_tieu", luc: 0.9, w: 1200, h: 2040, cat: [0, 1105, 1200, 620] }));
 
-await p.evaluate(() => {
+const h1 = /<h1>([\s\S]*?)<\/h1>/.exec(fs.readFileSync(goc + "/src/components/DiThu.astro", "utf8"))[1];
+await p.evaluate((h1) => {
   const m = "<svg viewBox='0 0 40 26' width='92' style='background:#cb2c1a;padding:12px 14px;border-radius:8px 46px 26px 8px'><path d='M1 13C8 3 16 0 23 0c8 0 13 6 16 13-3 7-8 13-16 13C16 26 8 23 1 13Z' fill='#fbf7ea'/><circle cx='22' cy='13' r='8.4' fill='#10261c'/><circle cx='25.4' cy='9.8' r='2.7' fill='#fbf7ea'/></svg>";
-  document.body.innerHTML = `<div style="display:grid;grid-template-columns:520px 680px;height:630px;color:#10261c"><div style="background:#bfe062;padding:54px 30px 40px 56px;display:flex;flex-direction:column"><div style="display:flex;gap:16px;align-items:center;font-size:44px">${m}Tách Bến</div><div style="font-size:53px;line-height:1.13;margin-top:44px">Kéo chiếc ghe, đi thử một chuyến sông nước Bến Tre</div><div style="font-size:27px;line-height:1.35;margin-top:auto">Coi trăng từng đêm,<br>chọn ngày có đom đóm</div></div><div style="display:grid;grid-template-rows:315px 315px"><img src="/public/canh/chieu-nho.webp" style="width:680px;height:315px;object-fit:cover;object-position:50% 55%"><img src="/public/canh/dem.webp" style="width:680px;height:315px;object-fit:cover"></div></div>`;
-});
+  document.body.innerHTML = `<div style="display:grid;grid-template-columns:520px 680px;height:630px;color:#10261c"><div style="background:#bfe062;padding:54px 30px 40px 56px;display:flex;flex-direction:column"><div style="display:flex;gap:16px;align-items:center;font-size:44px">${m}Tách Bến</div><div style="font-size:53px;line-height:1.13;margin-top:44px;text-wrap:balance">${h1.replaceAll("&nbsp;", " ")}</div><div style="font-size:27px;line-height:1.35;margin-top:auto">Coi trăng từng đêm,<br>chọn ngày có đom đóm</div></div><div style="display:grid;grid-template-rows:315px 315px"><img src="/public/canh/chieu-nho.webp" style="width:680px;height:315px;object-fit:cover;object-position:50% 55%"><img src="/public/canh/dem.webp" style="width:680px;height:315px;object-fit:cover"></div></div>`;
+}, h1);
 await p.waitForTimeout(500);
 await p.screenshot({ path: `${goc}/public/chia-se.jpg`, type: "jpeg", quality: 86 });
 await chrome.close();

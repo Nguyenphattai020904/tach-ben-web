@@ -1,4 +1,5 @@
 // Bấm thử trang bản đã build như một người khách. Chạy sau npm run build: node kiem/trang.mjs
+import { CHUYEN } from "../src/tour.mjs";
 import { mo } from "./may-chu.mjs";
 
 let ok = 0;
@@ -8,7 +9,7 @@ const m = await mo();
 const chu = (p, s) => p.locator(s).first().innerText();
 const anh = (p) => p.evaluate(() => { const c = document.querySelector("[data-canh]"); const g = document.createElement("canvas"); g.width = 60; g.height = 30; const x = g.getContext("2d"); x.drawImage(c, 0, 0, 60, 30); return [...x.getImageData(0, 0, 60, 30).data]; });
 const lech = (a, b) => a.reduce((s, v, i) => s + Math.abs(v - b[i]), 0) / a.length;
-const cho = async (p, f, ...a) => p.waitForFunction(f, a, { timeout: 7000 }).then(() => true, () => false);
+const cho = async (p, f, ...a) => p.waitForFunction(f, a[0], { timeout: 7000 }).then(() => true, () => false);
 
 const viec = [
   async function keoGhe() {
@@ -48,10 +49,20 @@ const viec = [
     await p.waitForTimeout(500);
     la(g2 === (await chu(p, "[data-dong-ho]")), "bấm dừng thì đứng lại");
     // đổi chuyến
-    for (const [ten, n] of [["Đón nắng", 6], ["Trọn ngày", 7], ["Đom đóm", 5]]) {
+    for (const { ten, tram: { length: n } } of CHUYEN) {
       await p.locator(".chon-chuyen label", { hasText: ten }).click();
       la((await p.locator("[data-tram] li").count()) === n, `${ten}: đủ ${n} trạm trên thanh giờ`);
       await p.waitForTimeout(150);
+    }
+    // Đi thử chuyến nào thì mở đúng cảnh của chuyến đó, kể cả khi đang coi trạm khác của chính nó
+    for (const c of CHUYEN) {
+      const dung = c.tram.find((t) => t.canh === c.mo).ten;
+      await p.locator(`[data-di="${c.id}"]`).click();
+      await p.waitForTimeout(150);
+      const mot = await chu(p, "[data-the-ten]");
+      await p.locator("[data-keo]").press("End");
+      await p.locator(`[data-di="${c.id}"]`).click();
+      la(mot === dung && (await cho(p, (t) => document.querySelector("[data-the-ten]").textContent === t, dung)), `${c.ten}: bấm Đi thử thì mở cảnh ${dung}`, mot);
     }
     la(!p.loi.length, "kéo ghe: console sạch", p.loi);
     await p.context().close();

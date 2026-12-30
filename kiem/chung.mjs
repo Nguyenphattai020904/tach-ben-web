@@ -108,6 +108,53 @@ for (const u of urls) {
     say(!run, `${u} giảm chuyển động: không còn hoạt cảnh chạy`, `${run}`);
     await p.context().close();
   });
+  // Mức Vừa đã chụp ở trên; hai mức kia chụp ở đây. Web không có nút chọn mức thì bỏ qua.
+  for (const [k, ten] of [["full", "nhieu"], ["off", "tat"]]) for (const w of [390, 1440])
+    jobs.push(async () => {
+      const p = await open(w, w < 700 ? 800 : 900);
+      await p.goto(U + u);
+      if (await p.evaluate((k) => { const o = document.querySelector(`input[name="motion"][value="${k}"]`); o?.click(); return !!o; }, k)) {
+        await p.reload();
+        await p.waitForTimeout(1200);
+        await scroll(p);
+        const wide = await over(p);
+        say(!wide && !p.errors.length && (await p.evaluate(() => document.documentElement.dataset.motion)) === k, `${u} ${w} mức ${ten}: nhớ mức đã chọn, không tràn, console sạch`, [wide, p.errors]);
+        await p.evaluate(() => scrollTo(0, 0));
+        await p.waitForTimeout(400);
+        await p.screenshot({ path: `${out}${tag}-${w}-${ten}.png`, fullPage: true });
+      }
+      await p.context().close();
+    });
+  jobs.push(async () => {
+    const p = await open(1440, 900, { reducedMotion: "reduce" });
+    await p.goto(U + u);
+    await p.waitForTimeout(1000);
+    await p.evaluate(AXE);
+    // mỗi kiểu nút thử một cái; ô đang chọn tính là một kiểu riêng
+    const n = await p.evaluate(() => {
+      const da = new Set();
+      const ds = [...document.querySelectorAll("a[href], button:enabled, label, summary")].filter((e) => {
+        const o = e.querySelector("input") ?? e.previousElementSibling;
+        if (!e.innerText?.trim() || !e.getClientRects().length || o?.disabled) return false;
+        const k = [e.tagName, e.className, e.parentElement.className, e.closest("[class]")?.className, !!o?.checked, e.getAttribute("aria-pressed"), e.getAttribute("aria-current")].join("|");
+        return !da.has(k) && da.add(k);
+      }).slice(0, 45);
+      ds.forEach((e, i) => e.setAttribute("data-kiem-re", i));
+      return ds.length;
+    });
+    const mo = [];
+    for (let i = 0; i < n; i++) {
+      const s = `[data-kiem-re="${i}"]`;
+      const o = await p.evaluate((s) => { const e = document.querySelector(s); if (!e) return null; e.scrollIntoView({ block: "center", behavior: "instant" }); const r = [...e.getClientRects()].find((r) => r.width > 4 && r.height > 4); if (!r) return null; const x = r.x + r.width / 2, y = r.y + r.height / 2; return e.contains(document.elementFromPoint(x, y)) ? [x, y] : null; }, s);
+      if (!o) continue;
+      await p.mouse.move(...o);
+      await p.waitForTimeout(260);
+      const r = await p.evaluate((s) => axe.run(s, { runOnly: ["color-contrast"] }).then((r) => r.violations.flatMap((v) => v.nodes.map((x) => `${x.any[0]?.data?.contrastRatio} ${x.html.slice(0, 90)}`))), s);
+      mo.push(...r);
+    }
+    say(!mo.length, `${u} rê chuột lên ${n} kiểu nút, chữ vẫn đủ 4,5:1`, mo.slice(0, 5));
+    await p.context().close();
+  });
   jobs.push(async () => {
     const p = await open(1440, 900);
     await p.goto(U + u);

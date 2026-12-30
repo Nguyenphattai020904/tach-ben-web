@@ -16,11 +16,12 @@ const g = (gio, phut = 0) => gio * 60 + phut;
  * theo: "moc" thì mọi giờ trong chuyến chạy theo giờ mặt trời mọc, "lan" theo giờ lặn, null là giờ cố định.
  *   moc_goc là giờ mọc hoặc lặn đã dùng khi viết các con số bên dưới.
  * ghe: tiền nguyên chiếc ghe nhỏ, có người lái và người dẫn. nguoi: tiền ăn uống, xuồng chèo, vé, tính từng người.
+ * mo: cảnh hiện ra khi khách chọn chuyến đó.
  * tram: canh là cảnh vẽ (src/scripts/canh-ve.js), tu và toi là lúc ghé và lúc đi, dai là đoạn sông ghe trôi trong lúc đó.
  */
 export const CHUYEN = [
   {
-    id: "don-nang", ten: "Đón nắng", mot_cau: "Ra sông lúc còn tối, ăn sáng trên ghe, trưa là về.", theo: "moc", moc_goc: g(6), ghe: 900000, nguoi: 110000,
+    id: "don-nang", ten: "Đón nắng", mot_cau: "Ra sông lúc còn tối, ăn sáng trên ghe, trưa là về.", theo: "moc", moc_goc: g(6), mo: "vam", ghe: 900000, nguoi: 110000,
     gom: "Cà phê, hủ tiếu, kẹo gói thử, xuồng chèo",
     tram: [
       { canh: "ben", ten: "Xuống ghe", tu: g(5, 15), toi: g(5, 25), y: "Mặc áo phao trước rồi mới rời bến. Trên ghe có cà phê nóng và mền mỏng, giờ này sông lạnh." },
@@ -32,7 +33,7 @@ export const CHUYEN = [
     ],
   },
   {
-    id: "tron-ngay", ten: "Trọn ngày", mot_cau: "Chèo xuồng, ăn cơm nhà vườn, đạp xe đường làng.", theo: null, moc_goc: 0, ghe: 1700000, nguoi: 320000,
+    id: "tron-ngay", ten: "Trọn ngày", mot_cau: "Chèo xuồng, ăn cơm nhà vườn, đạp xe đường làng.", theo: null, moc_goc: 0, mo: "rach", ghe: 1700000, nguoi: 320000,
     gom: "Cơm trưa, dừa uống, trái cây, xuồng chèo, xe đạp",
     tram: [
       { canh: "ben", ten: "Xuống ghe", tu: g(8), toi: g(8, 10), y: "Từ Sài Gòn xuống cũng kịp. Gửi xe máy, xe hơi ngay bến." },
@@ -45,7 +46,7 @@ export const CHUYEN = [
     ],
   },
   {
-    id: "dom-dom", ten: "Đom đóm", mot_cau: "Coi mặt trời lặn, ăn cơm chiều, tối ra hàng bần.", theo: "lan", moc_goc: g(17, 45), ghe: 1100000, nguoi: 220000,
+    id: "dom-dom", ten: "Đom đóm", mot_cau: "Coi mặt trời lặn, ăn cơm chiều, tối ra hàng bần.", theo: "lan", moc_goc: g(17, 45), mo: "vam", ghe: 1100000, nguoi: 220000,
     gom: "Cơm chiều, nước uống, thuốc muỗi",
     tram: [
       { canh: "ben", ten: "Xuống ghe", tu: g(16, 30), toi: g(16, 40), y: "Mặc áo phao, thoa thuốc muỗi trước khi rời bến. Thuốc trên ghe có sẵn." },

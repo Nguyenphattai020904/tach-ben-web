@@ -1,6 +1,6 @@
 ---
 // Tính tiền và soạn tin nhắn. Không gửi đi đâu.
-import { so, tien } from "../tinh.mjs";
+import { giaMoi, so, tien } from "../tinh.mjs";
 import { CHUYEN, NHA_GHE } from "../tour.mjs";
 
 const nhom = [
@@ -15,7 +15,8 @@ const nhom = [
     <h2>Đi mấy người, hết bao nhiêu</h2>
     <p>Tiền ghe chia đều nên rủ càng đông càng rẻ. Bấm thử, tới đâu tính tới đó.</p>
   </div>
-  <form class="don" data-don novalidate>
+  <p class="khong-js khong-tinh">Trình duyệt này đang tắt JavaScript nên trang không tự tính tiền được. Giá từng chuyến có ở phần <a href="#ba-chuyen">Ba chuyến</a>, cần gì thì gọi <a href={`tel:${NHA_GHE.sdt}`}>{so(NHA_GHE.sdt)}</a>.</p>
+  <form class="don" data-don data-can-js novalidate>
     <fieldset class="don-chuyen">
       <legend>Chuyến</legend>
       {CHUYEN.map((c) => <label><input type="radio" name="chuyen" value={c.id} checked={c.id === "dom-dom"} autocomplete="off" /><span>{c.ten}</span></label>)}
@@ -43,9 +44,9 @@ const nhom = [
       <label>Dặn thêm <input name="ghi" type="text" maxlength="120" placeholder="Có người ăn chay, có em bé…" autocomplete="off" /></label>
     </p>
   </form>
-  <div class="tien">
+  <div class="tien" data-can-js>
     <table data-dong><caption class="an">Tiền tạm tính</caption><tbody></tbody><tfoot><tr><th scope="row">Cả nhóm</th><td data-tong></td></tr></tfoot></table>
-    <p class="moi"><b data-moi>{tien(403000)}</b> mỗi người</p>
+    <p class="moi"><b data-moi>{tien(giaMoi("dom-dom", 6))}</b> mỗi người</p>
     <p class="ru" data-ru></p>
     <div class="tin" aria-label="Tin nhắn sẽ gửi" role="group">
       <p class="tin-dau">Tin nhắn gửi nhà ghe</p>

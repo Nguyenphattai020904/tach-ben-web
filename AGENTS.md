@@ -6,7 +6,7 @@ Hai file nói khác nhau thì `README.md` đúng hơn cho web đó, trừ mục 
 
 ## 1. Chạy
 
-Cần Node 22.23 trở lên và Google Chrome cài sẵn trên máy (để kiểm).
+Cần Node 22.23.4 trở lên và Google Chrome cài sẵn trên máy (để kiểm).
 
 ```
 npm install
@@ -20,9 +20,9 @@ Trang tĩnh Astro, CSS thuần, chạy trên Cloudflare Workers. Không có fram
 ## 2. Làm một việc từ đầu tới cuối
 
 1. **Hiểu khách của trang.** Viết ra được ba điều trước khi mở file: ai mở trang này, họ sợ hoặc chưa biết điều gì, xong việc thì họ làm gì (gọi, nhắn, đặt). Không trả lời được thì hỏi Tài một câu, đừng đoán.
-2. **Sửa nhỏ thì làm thẳng.** Việc đổi bố cục, đổi cách tính tiền, thêm trang thì nói cách làm trong vài dòng rồi mới làm.
-3. **Sửa đúng chỗ.** Chữ, giá, giờ nằm trong file dữ liệu; cách tính nằm trong file tính. Không gõ thẳng giá vào giao diện.
-4. **Kiểm bằng máy, rồi nhìn bằng mắt.** `npm run build`, `npm run kiem`, mở hình trong `kiem/hinh/` ở bề ngang 390 và 1440, soi như người khó tính, sửa, xem lại.
+2. **Sửa nhỏ thì làm thẳng.** Việc đổi bố cục, đổi cách tính tiền, thêm trang thì nói cách làm trong vài dòng rồi làm luôn. Chỉ dừng chờ trả lời khi đụng mục 6.
+3. **Sửa đúng chỗ.** Chữ, giá, giờ nằm trong file dữ liệu; cách tính nằm trong file tính. Không gõ thẳng giá vào giao diện. Thêm một món, một chuyến thì tìm luôn chữ và lưới đang đếm sẵn ("Ba chuyến", `repeat(3`).
+4. **Kiểm bằng máy, rồi nhìn bằng mắt.** `npm run build`, `npm run kiem`, mở hình trong `kiem/hinh/` ở bề ngang 390 và 1440, đủ ba mức chuyển động, soi như người khó tính, sửa, xem lại.
 5. **Báo thật.** Cái gì đã chạy thử, cái gì chưa. Chưa chạy thì nói chưa chạy.
 
 ## 3. Thiết kế
@@ -37,7 +37,7 @@ Trang tĩnh Astro, CSS thuần, chạy trên Cloudflare Workers. Không có fram
 
 **Hình.** Tự vẽ bằng SVG, canvas, CSS, hoặc ảnh thật của tiệm. Không lấy ảnh trên mạng. Chỗ dễ xấu nhất (bàn tay, bông hoa, con người) thì vẽ ở cỡ to, soi kỹ, rồi mới làm tiếp.
 
-**Chi tiết.** Đủ trạng thái cho mọi thứ bấm được: rê chuột, đang bấm, đang chọn, khóa, trống, lỗi. Nút cao từ 44 px. Phím Tab đi được hết và luôn thấy viền.
+**Chi tiết.** Đủ trạng thái cho mọi thứ bấm được: rê chuột, đang bấm, đang chọn, khóa, trống, lỗi. Nút cao từ 44 px; riêng nút chọn mức chuyển động ở dòng trên cùng được nhỏ hơn, từ 24 px. Phím Tab đi được hết và luôn thấy viền.
 
 **Đừng làm những thứ này**, chúng làm trang trông như làm bằng khuôn:
 - Hàng ba thẻ giống hệt nhau có biểu tượng tròn ở trên.
@@ -73,6 +73,7 @@ Trang tĩnh Astro, CSS thuần, chạy trên Cloudflare Workers. Không có fram
 - Khung cha của phần tử dùng `animation-timeline: view()` để `overflow: hidden`: cũng đứng im. Dùng `overflow: clip`.
 - `display: grid` cho `fieldset` hoặc ô ngày mà quên `minmax(0, 1fr)`: tràn ngang ở màn hẹp.
 - Ẩn một ô trong hàng lưới ở mức Tắt: ô kế bên nhảy vào cột của nó. Mức nào cũng phải mở ra xem.
+- `label:hover span` thắng `:checked + span`: rê chuột lên ô đang chọn thì chữ chìm mất. Viết `label:hover input:not(:checked) + span`.
 - Chỉ thử `npm run dev`: nhiều lỗi chỉ có ở bản build. Luôn kiểm trên `dist/`.
 
 ## 6. Không tự làm khi chưa được đồng ý
@@ -80,14 +81,14 @@ Trang tĩnh Astro, CSS thuần, chạy trên Cloudflare Workers. Không có fram
 - Đưa lên mạng (`wrangler deploy`), đẩy lên GitHub, đổi tên miền.
 - Xóa dữ liệu, ghi đè file người khác đang sửa dở, chạy `git reset --hard`, `git clean`, `git push --force`.
 - Đổi giá, số điện thoại, tên thương hiệu, hoặc hứa thêm điều gì với khách.
-- Sửa hay bỏ bài kiểm để nó đạt. Bài kiểm hỏng thì tìm vì sao; thấy bài kiểm sai thì nói ra.
+- Sửa hay bỏ bài kiểm để nó đạt. Bài kiểm hỏng thì tìm vì sao; thấy bài kiểm sai thì nói ra. Thêm bài kiểm cho phần mới, thêm số liệu mới vào bài cũ thì cứ làm.
 - Ghi mật khẩu, khóa, thông tin khách vào mã, ghi chú, hay lịch sử Git.
 
 **Nói thật với người xem:** không bịa đánh giá, giải thưởng, chứng nhận, số khách. Chỗ cần giấy tờ thật thì ghi rõ "chỗ này để giấy của tiệm".
 
 ## 7. Bản mẫu và web thật
 
-Web trong kho này là **bản mẫu**: tiệm giả định, có dòng "Bản mẫu do Nguyễn Phát Tài làm" trên cùng, số điện thoại dạng `0900 000 xxx`, `noindex`, nút Zalo chỉ cho xem tin nhắn chứ không gửi.
+Web trong kho này là **bản mẫu**: tiệm giả định, có dòng "Bản mẫu do Nguyễn Phát Tài làm" trên cùng, số điện thoại dạng `0900 000 xxx`, `noindex`, nút Zalo chỉ cho xem tin nhắn chứ không gửi. Thiếu số liệu cho bản mẫu thì điền số hợp lý theo những dòng đang có, ghi vào mục "Giả định" của README và nói ra khi báo xong.
 
 Dựng web cho khách thật từ bản mẫu:
 1. Xin khách: tên, số, địa chỉ, giờ mở cửa, bảng giá, ảnh thật, giấy tờ được phép công khai. Thiếu thì để trống và báo, không tự điền.
@@ -124,7 +125,7 @@ Font đã dùng, đừng dùng lại: Archivo, Signika, Anybody, Be Vietnam Pro,
 
 - [ ] `npm run build` sạch, `npm run kiem` không còn dòng HỎNG.
 - [ ] Phần bấm riêng của trang có bài thử riêng trong `kiem/`.
-- [ ] Đã mở hình ở 390 và 1440 ra xem, cả ba mức chuyển động.
+- [ ] Đã mở hình ở 390 và 1440 ra xem, cả ba mức chuyển động (`kiem/hinh/`: không đuôi là Vừa, `-nhieu`, `-tat`).
 - [ ] Có `public/chia-se.jpg` 1200 x 630, `public/favicon.svg`, trang 404.
 - [ ] `README.md` nói đúng với mã: web này là gì, thiết kế theo ý nào, sửa ở file nào, số nào là giả định.
 - [ ] Báo lại: làm gì, kiểm được bao nhiêu, cái gì chưa thử.

@@ -1,6 +1,6 @@
 // Đi thử: kéo cảnh, kéo thanh giờ, bấm trạm hoặc cho ghe tự chạy. Bốn cách đều chỉ đổi một con số là giờ.
 import { amChu, amLich, mocLan } from "../troi.mjs";
-import { gio, ngayChu } from "../tinh.mjs";
+import { chuyen, gio, ngayChu } from "../tinh.mjs";
 import { Canh } from "./canh.js";
 import { cuon, doi, kho, lichNay, muc, nghe } from "./kho.js";
 
@@ -88,7 +88,7 @@ nghe((k, p) => {
     chuyenCu = k.chuyen;
     canh.datChuyen(tram);
     dung();
-    phut = giuaTram(tram[k.chuyen === "tron-ngay" ? 2 : 1]);
+    phut = giuaTram(tram.find((t) => t.canh === chuyen(k.chuyen).mo));
   } else {
     canh.doiGio(tram);
     phut += tram[0].tu - cu[0].tu;

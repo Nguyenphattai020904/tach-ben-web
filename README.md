@@ -19,6 +19,7 @@ npm run dev -- --port 4333
 npm run build
 npm run kiem       # chạy sau khi build, cần Google Chrome trên máy, khoảng một phút
 npm run ve-hinh    # vẽ lại hình tĩnh và ảnh chia sẻ, xong thì build lại
+node kiem/chup.mjs 390 full tron-ngay    # chụp nhanh một chuyến, một mức chuyển động
 ```
 
 ## Thiết kế theo ý nào
@@ -50,11 +51,18 @@ npm run ve-hinh    # vẽ lại hình tĩnh và ảnh chia sẻ, xong thì build
 | Phần đặt chuyến | `src/scripts/dat.js` |
 | Ngày, chuyến, số người dùng chung cả trang | `src/scripts/kho.js` |
 
-**Thêm một chuyến:** thêm một mục vào `CHUYEN` trong `src/tour.mjs`. Trạm nào cũng phải dùng một cảnh có trong `NOI` của `canh-ve.js`; muốn cảnh mới thì vẽ thêm ở đó. Chuyến đi theo mặt trời thì đặt `theo: "moc"` hoặc `"lan"`. `kiem/trang.mjs` có ghi số trạm của từng chuyến, thêm chuyến thì thêm vào đó.
+**Thêm một chuyến:** thêm một mục vào `CHUYEN` trong `src/tour.mjs`. Trạm nào cũng phải dùng một cảnh có trong `NOI` của `canh-ve.js`; muốn cảnh mới thì vẽ thêm ở đó. Chuyến đi theo mặt trời thì đặt `theo: "moc"` hoặc `"lan"`, giờ cố định thì `theo: null, moc_goc: 0`. `mo` là cảnh hiện ra khi khách chọn chuyến đó. Rồi sửa những chỗ đang tính sẵn cho ba chuyến:
+
+- Chữ "Ba chuyến" ở `src/pages/index.astro`, `src/components/BaChuyen.astro`, `src/components/Dat.astro`, và câu nói chuyến nào chạy theo mặt trời.
+- Câu "có đồ ăn" ở `src/components/DiThu.astro`, câu hủy chuyến trong phần hỏi đáp của `src/tour.mjs`, nếu chuyến mới không có bữa ăn.
+- Lưới ô chọn chuyến `.chon-chuyen`, `.don-chuyen` trong `src/styles.css`.
+- Trục giờ ở phần ba chuyến vẽ từ 5 tới 21 giờ. Chuyến nào ra ngoài khoảng đó thì sửa `A`, `B` trong `BaChuyen.astro` và các vạch giờ trong CSS.
+
+Muốn coi thẳng một chuyến thì mở `/?chuyen=<mã chuyến>`.
 
 **Đổi địa phương:** đổi `BEN` trong `src/troi.mjs`, rồi sửa số đối chiếu trong `kiem/troi.mjs` theo nguồn đã công bố.
 
-Sửa nét vẽ, giờ chuyến Đom đóm hoặc câu đầu trang thì chạy `npm run ve-hinh`, xem lại hình trong `public/canh/` và `public/chia-se.jpg`.
+Sửa nét vẽ, giờ chuyến Đom đóm hoặc Đón nắng, hoặc câu to đầu trang thì chạy `npm run ve-hinh`, xem lại hình trong `public/canh/` và `public/chia-se.jpg`.
 
 ## Kiểm những gì
 

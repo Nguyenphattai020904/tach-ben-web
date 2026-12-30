@@ -69,7 +69,7 @@ form.addEventListener("click", (ev) => {
   if (bot && tong(kho) > NGUOI_IT) doi({ [bot]: kho[bot] - 1 });
 });
 for (const a of document.querySelectorAll("[data-dat]")) a.addEventListener("click", () => doi({ chuyen: a.dataset.dat }));
-for (const a of document.querySelectorAll("[data-di]")) a.addEventListener("click", (ev) => (ev.preventDefault(), xem(a.dataset.di, { "don-nang": "vam", "tron-ngay": "rach", "dom-dom": "vam" }[a.dataset.di])));
+for (const a of document.querySelectorAll("[data-di]")) a.addEventListener("click", (ev) => (ev.preventDefault(), xem(a.dataset.di, chuyen(a.dataset.di).mo)));
 
 $("[data-gui]").addEventListener("click", () => {
   ket.textContent = "Bản mẫu nên tin này chưa gửi đi đâu. Trang thật sẽ mở Zalo của nhà ghe, có sẵn đúng những dòng ở trên.";
