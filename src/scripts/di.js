@@ -79,6 +79,10 @@ function veThanh() {
   );
 }
 
+// Ba số của vòng vẽ: khai báo trước nghe(), vì nghe() gọi goi() ngay
+let id = 0;
+let truoc = 0;
+let ve = 0;
 let chuyenCu = "";
 nghe((k, p) => {
   if (p && !("chuyen" in p) && !("ngay" in p)) return;
@@ -149,9 +153,6 @@ addEventListener("pointerup", tha);
 addEventListener("pointercancel", tha);
 
 /* ---------- Vòng vẽ: chỉ chạy khi thấy cảnh, mức Tắt thì chỉ vẽ lúc có gì đổi ---------- */
-let id = 0;
-let truoc = 0;
-let ve = 0;
 function vong(t) {
   id = 0;
   const dt = Math.min(100, t - truoc);

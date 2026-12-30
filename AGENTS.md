@@ -74,7 +74,7 @@ Trang tĩnh Astro, CSS thuần, chạy trên Cloudflare Workers. Không có fram
 - `display: grid` cho `fieldset` hoặc ô ngày mà quên `minmax(0, 1fr)`: tràn ngang ở màn hẹp.
 - Ẩn một ô trong hàng lưới ở mức Tắt: ô kế bên nhảy vào cột của nó. Mức nào cũng phải mở ra xem.
 - `label:hover span` thắng `:checked + span`: rê chuột lên ô đang chọn thì chữ chìm mất. Viết `label:hover input:not(:checked) + span`.
-- Chỉ thử `npm run dev`: nhiều lỗi chỉ có ở bản build. Luôn kiểm trên `dist/`.
+- Chỉ thử một bên: nhiều lỗi chỉ có ở bản build, cũng có lỗi chỉ có ở `npm run dev` (biến `let` dùng trước khi khai báo, bộ nén che mất). Kiểm trên `dist/`, rồi mở `npm run dev` xem console có sạch không.
 
 ## 6. Không tự làm khi chưa được đồng ý
 
@@ -123,7 +123,7 @@ Font đã dùng, đừng dùng lại: Archivo, Signika, Anybody, Be Vietnam Pro,
 
 ## 9. Xong là khi nào
 
-- [ ] `npm run build` sạch, `npm run kiem` không còn dòng HỎNG.
+- [ ] `npm run build` sạch, `npm run kiem` không còn dòng HỎNG, `npm run dev` mở lên console sạch.
 - [ ] Phần bấm riêng của trang có bài thử riêng trong `kiem/`.
 - [ ] Đã mở hình ở 390 và 1440 ra xem, cả ba mức chuyển động (`kiem/hinh/`: không đuôi là Vừa, `-nhieu`, `-tat`).
 - [ ] Có `public/chia-se.jpg` 1200 x 630, `public/favicon.svg`, trang 404.
